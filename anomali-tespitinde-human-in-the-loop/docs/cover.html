@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1220; }
+  svg { display: block; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+</style>
+</head>
+<body>
+<svg id="c" width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131c31"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#eb6834" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#eb6834" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8a5c"/>
+      <stop offset="1" stop-color="#eb6834"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g id="grid" stroke="#ffffff" stroke-opacity="0.035"></g>
+  <g id="dots"></g>
+
+  <circle cx="1235" cy="300" r="190" fill="url(#glow)"/>
+  <ellipse cx="1235" cy="300" rx="135" ry="98" fill="none" stroke="#eb6834" stroke-width="2.5" stroke-dasharray="9 8"/>
+
+  <g id="badge" transform="translate(1335 395)">
+    <circle r="46" fill="#0b1220" stroke="#ffffff" stroke-width="3"/>
+    <circle cy="-12" r="12" fill="#ffffff"/>
+    <path d="M -22 22 Q -22 2 0 2 Q 22 2 22 22 Z" fill="#ffffff"/>
+    <g transform="translate(32 -32)">
+      <circle r="17" fill="#1baf7a" stroke="#0b1220" stroke-width="3"/>
+      <path d="M -7 0 L -2 5 L 8 -6" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+
+  <g id="attacks"></g>
+
+  <text x="110" y="300" fill="#8fa3c4" font-size="22" font-weight="500" letter-spacing="4">MLOPS · MAKİNE ÖĞRENMESİ</text>
+  <text x="106" y="405" fill="#ffffff" font-size="78" font-weight="800" letter-spacing="-1.5">Anomali Tespitinde</text>
+  <text x="106" y="500" fill="url(#accent)" font-size="78" font-weight="800" letter-spacing="-1.5">Human-in-the-Loop</text>
+  <rect x="110" y="548" width="84" height="5" rx="2.5" fill="#eb6834"/>
+  <text x="110" y="608" fill="#c3cde0" font-size="28" font-weight="400">Model farklı olanı bulur, insan ona anlam verir.</text>
+
+  <g transform="translate(110 700)" font-size="19" fill="#8fa3c4" font-weight="500">
+    <circle cx="8" cy="-6" r="7" fill="#3987e5"/>
+    <text x="24" y="0">Normal</text>
+    <circle cx="128" cy="-6" r="7" fill="#eb6834"/>
+    <text x="144" y="0">Yeni normal</text>
+    <circle cx="296" cy="-6" r="7" fill="none" stroke="#1baf7a" stroke-width="3"/>
+    <text x="312" y="0">Gerçek saldırı</text>
+  </g>
+</svg>
+<script>
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+  const ns = 'http://www.w3.org/2000/svg';
+  const add = (parent, tag, attrs) => {
+    const el = document.createElementNS(ns, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    document.getElementById(parent).appendChild(el);
+    return el;
+  };
+  for (let x = 0; x <= 1600; x += 50) add('grid', 'line', { x1: x, y1: 0, x2: x, y2: 900 });
+  for (let y = 0; y <= 900; y += 50) add('grid', 'line', { x1: 0, y1: y, x2: 1600, y2: y });
+  for (let i = 0; i < 420; i++) {
+    const x = 1130 + gauss() * 120, y = 640 + gauss() * 75;
+    if (x < 880 || x > 1560 || y > 860) continue;
+    add('dots', 'circle', { cx: x, cy: y, r: 3.2 + rnd() * 2, fill: '#3987e5', 'fill-opacity': 0.35 + rnd() * 0.45 });
+  }
+  for (let i = 0; i < 70; i++) {
+    const x = 1235 + gauss() * 48, y = 300 + gauss() * 32;
+    add('dots', 'circle', { cx: x, cy: y, r: 4 + rnd() * 2, fill: '#eb6834', 'fill-opacity': 0.75 + rnd() * 0.25 });
+  }
+  [[960, 190], [1470, 190], [1500, 560], [935, 430], [1060, 110]].forEach(([x, y]) => {
+    add('attacks', 'circle', { cx: x, cy: y, r: 19, fill: 'none', stroke: '#1baf7a', 'stroke-width': 2.5, 'stroke-opacity': 0.9 });
+    add('attacks', 'circle', { cx: x, cy: y, r: 7, fill: '#1baf7a' });
+  });
+</script>
+</body>
+</html>
